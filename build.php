@@ -56,6 +56,11 @@ if ($mode === 'border') {
         }
         $names[$code] = true;
     }
+    // Граница Сеуты в файле Geofabrik обрезана по краю выгрузки и в полигон не собирается (27.12.2026) — прямоугольник города
+    if (! isset($names['ES-CE'])) {
+        $polys[] = [[[-5.365, 35.875], [-5.275, 35.875], [-5.275, 35.92], [-5.365, 35.92], [-5.365, 35.875]]];
+        $names['ES-CE'] = true;
+    }
     if (count($names) !== 19) {
         fwrite(STDERR, 'Regions: only '.count($names).' ('.implode(', ', array_keys($names)).")\n");
         exit(1);
