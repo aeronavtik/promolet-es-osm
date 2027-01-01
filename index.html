@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiendas de España en OpenStreetMap: datos abiertos de Promolet.es</title>
+<meta name="description" content="Supermercados y cadenas de tiendas de la Península, Baleares, Canarias, Ceuta y Melilla. Datos de OpenStreetMap en JSON, renovados cada semana.">
+<link rel="canonical" href="https://aeronavtik.github.io/promolet-es-osm/">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;max-width:46rem;margin:0 auto;padding:2rem 1.2rem;overflow-wrap:break-word}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+a{color:#b4430f}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid #ddd}
+dt{margin-top:.6rem}
+dd{margin:0}
+footer{margin-top:3rem;font-size:.9rem;color:#666}
+</style>
+</head>
+<body>
+<h1>Tiendas de España en OpenStreetMap</h1>
+<p>Publicamos aquí los datos de partida del <a href="https://promolet.es/tiendas/">mapa de tiendas de Promolet.es</a>: supermercados, centros comerciales
+y tiendas de las principales cadenas, tal como figuran en OpenStreetMap.</p>
+<p id="meta">Los datos se renuevan una vez por semana.</p>
+<h2>Territorio</h2>
+<p>Están las 17 comunidades autónomas, Ceuta y Melilla. Geofabrik distribuye Canarias en un archivo aparte, así que el proceso descarga los dos y los une
+antes de seleccionar las tiendas.</p>
+<h2>Archivos</h2>
+<ul>
+<li><a href="food.json"><code>food.json</code></a>: supermercados, tiendas de congelados, grandes almacenes y centros comerciales</li>
+<li><a href="other.json"><code>other.json</code></a>: deporte, electrónica, droguería, moda, muebles, bricolaje y juguetes</li>
+<li><a href="places.json"><code>places.json</code></a>: estaciones, ayuntamientos, mercados, hospitales, oficinas de correos, iglesias y museos</li>
+<li><a href="meta.json"><code>meta.json</code></a>: fecha de la extracción y número de elementos</li>
+</ul>
+<p>Tienen la misma estructura que una respuesta de Overpass API.</p>
+<h2>Horarios que faltan</h2>
+<p>A principios de enero de 2027 solo una de cada tres tiendas tenía el horario anotado. Cualquiera puede completarlo en
+<a href="https://www.openstreetmap.org/">OpenStreetMap</a>, y el cambio llega a estos archivos en la siguiente extracción.</p>
+<h2>Quién usa los datos</h2>
+<p>En <a href="https://promolet.es/">Promolet.es</a> se pueden hojear los folletos de las cadenas españolas y buscar la tienda más cercana.
+El código de la extracción está en <a href="https://github.com/aeronavtik/promolet-es-osm">github.com/aeronavtik/promolet-es-osm</a>.</p>
+<footer>Datos © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>, licencia ODbL.</footer>
+
+<script>
+fetch('meta.json').then(function (r) { return r.json(); }).then(function (m) {
+  var c = m.counts, n = function (x) { return x.toLocaleString('es-ES'); };
+  var D = new Date(m.generated).toLocaleDateString('es-ES'), F = n(c.food), O = n(c.other), P = n(c.places);
+  document.getElementById('meta').textContent = 'Última extracción: ' + D + ', con ' + F + ' supermercados y centros comerciales, ' + O + ' tiendas de otro tipo y ' + P + ' puntos de referencia.';
+}).catch(function () {});
+</script>
+</body>
+</html>
